@@ -5,7 +5,7 @@ import { readerFromMemory, readerFromGenerator, readerFromStaticFile } from "./b
 // This below is me learning Generators and AsyncGenerators, oops?
 async function* countSheep(): BufferGenerator {
     try {
-        for (let i = 0; i < 100; i++) {
+        for (let i = 0; i < 11; i++) {
             await new Promise((resolve) => setTimeout(resolve, 1000));
             yield Buffer.from(`${i}\n`);
         }
@@ -50,7 +50,7 @@ export async function handleReq(req: HTTPReq, body: BodyReader): Promise<HTTPRes
     if (uri.startsWith("/files/")) {
         // serve files from the current working directory
         // FIXME: prevent escaping by `..`
-        return await serveStaticFile(uri.substr("/files/".length));
+        return await serveStaticFile(uri.slice("/files/".length));
     }
 
     switch (req.uri.toString("latin1")) {

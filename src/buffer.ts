@@ -4,8 +4,9 @@ export const kMaxHeaderLen = 1024 * 8; // 8KB max header size
 
 // Add data to dynamic buffer
 export function bufPush(buf: DynBuff, data: Buffer): void {
-    const newLen = buf.length + data.length + buf.start;
-    if (buf.length < newLen) {
+    const availableSpace = buf.data.length - (buf.start + buf.length);
+    if (availableSpace < data.length) {
+        const newLen = buf.length + data.length;
         let cap = Math.max(buf.data.length, 32);
         while (cap < newLen) {
             cap *= 2;

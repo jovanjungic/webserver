@@ -77,13 +77,13 @@ curl -s --data-binary 'hello' http://127.0.0.1:1234/echo
 ### Streaming sheep endpoint
 ```bash
 curl http://127.0.0.1:1234/sheep
-# Returns: counts 0-99, one number per second
+# Returns: counts 0-10, one number per second
 ```
 
 ### Chunked encoding test
 ```bash
 curl -T- http://127.0.0.1:1234/echo
-# Type your message and press Ctrl+D
+# Type your message and press Ctrl+Z ENTER
 ```
 
 ### File echo test
