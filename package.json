@@ -3,12 +3,11 @@
   "version": "1.0.0",
   "description": "Making my own HTTP server.",
   "type": "commonjs",
-  "main": "server.js",
+  "main": "src/server.js",
   "scripts": {
-    "start": "tsc server.ts && node server.js",
-    "dev": "tsx server.ts",
-    "build": "tsc server.ts",
-    "clean": "rm -f server.js"
+    "dev": "tsx src/server.ts",
+    "build": "tsc src/server.ts",
+    "clean": "rm -rf src/*.js"
   },
   "keywords": [
     "nodejs",

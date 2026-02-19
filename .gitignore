@@ -2,7 +2,7 @@
 node_modules/
 
 # Compiled source
-server.js
+*.js
 
 # TypeScript build output
 *.tsbuildinfo

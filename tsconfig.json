@@ -4,6 +4,8 @@
     "module": "node16",
     "strict": true,
     "esModuleInterop": true,
+    "incremental": true,
+    "tsBuildInfoFile": "./tsconfig.tsbuildinfo",
   },
   "include": [
     "**/*.ts"
